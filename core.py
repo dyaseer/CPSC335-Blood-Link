@@ -339,7 +339,32 @@ def kmp_search(text, pattern):
     2) scan the text once, never moving backwards in the text
     Target: O(n + m).  Do not use str.find, str.index, `in` on strings, or re.
     """
-    raise NotImplementedError("Part 7: kmp_search")
+    m = len(pattern)
+    n = len(text)
+    success = []
+    fail = [0] * m
+
+    if pattern == "":
+            return []
+
+    k = 0
+    for i in range(1, m):
+        while k > 0 and pattern[i] != pattern[k]:
+            k = fail[k - 1]
+        if pattern[i] == pattern[k]:
+            k += 1
+        fail[i] = k
+
+    j = 0
+    for i in range(n):
+        while j > 0 and text[i] != pattern[j]:
+            j = fail[j - 1]
+        if text[i] == pattern[j]:
+            j += 1
+        if j == m:
+            success.append(i - m + 1)
+            j = fail[j - 1]
+    return success
 
 
 # =====================================================================
