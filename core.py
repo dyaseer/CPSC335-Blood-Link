@@ -286,7 +286,26 @@ def bfs_reachable(graph, start, blocked_edge=None):
     Return a dict  node -> number of hops from start  for every reachable node
     (start itself has 0). Use collections.deque as the queue. Target: O(V + E).
     """
-    raise NotImplementedError("Part 6: bfs_reachable")
+    hops = {start: 0}
+    queue = deque([start])
+
+    while queue:
+        current = queue.popleft()
+
+        for neighbor, weight in graph.get(current, []):
+
+            if blocked_edge is not None:
+                u, v = blocked_edge
+
+                if (current == u and neighbor == v) or \
+                   (current == v and neighbor == u):
+                    continue
+
+            if neighbor not in hops:
+                hops[neighbor] = hops[current] + 1
+                queue.append(neighbor)
+
+    return hops
 
 
 def dijkstra(graph, start):
@@ -297,7 +316,25 @@ def dijkstra(graph, start):
       prev[node] : the node just before it on that path (prev[start] = None)
     Only reachable nodes appear in dist and prev. Target: O((V + E) log V).
     """
-    raise NotImplementedError("Part 6: dijkstra")
+    dist = {start: 0}
+    prev = {start: None}
+    heap = MinHeap()
+    heap.push(0, start)
+
+    while len(heap) > 0:
+        current_dist, current_node = heap.pop()
+
+        if current_dist > dist[current_node]:
+            continue
+
+        for neighbor, weight in graph.get(current_node, []):
+            new_dist = current_dist + weight
+            if neighbor not in dist or new_dist < dist[neighbor]:
+                dist[neighbor] = new_dist
+                prev[neighbor] = current_node
+                heap.push(new_dist, neighbor)
+
+    return dist, prev
 
 
 def path_to(prev, target):
@@ -322,9 +359,49 @@ def mst_kruskal(nodes, edges):
     in different components. Return (tree_edges, total_cost), tree_edges as
     (u, v, cost) in the order added. Target: O(E log E).
     """
-    raise NotImplementedError("Part 6: mst_kruskal")
+    parent = {node: node for node in nodes}
+    rank = {node: 0 for node in nodes}
 
+    def find(node):
+        if parent[node] != node:
+            parent[node] = find(parent[node])
 
+        return parent[node]
+
+    def union(u, v):
+        root_u = find(u)
+        root_v = find(v)
+
+        if root_u == root_v:
+            return False
+
+        if rank[root_u] < rank[root_v]:
+            parent[root_u] = root_v
+
+        elif rank[root_u] > rank[root_v]:
+            parent[root_v] = root_u
+
+        else:
+            parent[root_v] = root_u
+            rank[root_u] += 1
+
+        return True
+
+    ordered = merge_sort(edges, key=lambda edge: edge[2])
+
+    tree_edges = []
+    total_cost = 0
+
+    for u, v, cost in ordered:
+        if union(u, v):
+            tree_edges.append((u, v, cost))
+            total_cost += cost
+
+            if len(tree_edges) == len(nodes) - 1:
+                break
+
+    return (tree_edges, total_cost)
+    
 
 # =====================================================================
 # PART 7 - String matching                                     (Week 12)
