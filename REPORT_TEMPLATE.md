@@ -1,7 +1,5 @@
 # CPSC 335 Final Project Report
 
-Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and submit it on Canvas.
-
 ## 1. Team and project
 - Project option: BloodLink
 - Student A (Parts 1, 2, 3, 7, 8): Dawood Yaseer
