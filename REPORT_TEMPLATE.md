@@ -35,6 +35,11 @@ Paste a screenshot of `python check_project.py` (the summary lines).![alt text](
 Run the doubling test for TWO functions. For each, paste the table (or a screenshot) and answer:
 - What ratio do you see when n doubles?
 - Does it match your Big-O? If not, why might that be?
+![alt text](kmpsearch.png)
+KMP Search - Roughly a ratio of 1.7-1.9, which makes sense due to the nature of the time complexity of O(n + m). The algorithm searches the entire string once, so if the value of n doubles, the time to process the information using the algorithm should also double.
+
+![alt text](mergesort.png)
+Merge Sort - Roughly a ratio of around 2.1, which makes sense given the time complexity of O(n log n). The algorithm should increase by around double (and a bit more) the previous' time if the n value doubles. The reason for this doubling is due to the merge sort algorithm having to sort twice as many values and scan between them; however, if the time for accessing a specific value (binary search) was included here, the ratio between the algorithm searching for one value in n values vs. 2n values would be much less noticeable.
 
 ## 6. Greedy vs dynamic programming
 Using your app, describe one setting where greedy loses to DP. Give the numbers from both, and explain in your own words why greedy's choice was worse.
