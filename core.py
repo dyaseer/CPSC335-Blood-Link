@@ -493,9 +493,22 @@ def tour_heuristic(start, stops, dist):
         current = next
         unvisited.remove(current)
 
+    improved = True
+    n = len(order)
+    while improved and n > 3:
+        improved = False
+        for i in range(1, n - 1):
+            for j in range(i + 1, n):
+                a, b = order[i - 1], order[i]
+                c, d = order[j], order[(j + 1) % n]
+                curr_cost = dist[a][b] + dist[c][d]
+                new_cost = dist[a][c] + dist[b][d]
 
-    raise NotImplementedError("Part 8: tour_heuristic")
+                if new_cost < curr_cost:
+                    order[i : j + 1] = order[i : j + 1][::-1]
+                    improved = True
 
+    return (order, tour_cost(order, dist))
 
 # =====================================================================
 # GIVEN - timing helper for the speed report               (Weeks 3, 13)
