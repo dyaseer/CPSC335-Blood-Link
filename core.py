@@ -482,6 +482,18 @@ def tour_heuristic(start, stops, dist):
        reversal helps
     Return (order, cost) in the same format as tour_brute_force.
     """
+
+    unvisited = set(stops)
+    current = start
+    order = [current]
+
+    while unvisited:
+        next = min(unvisited, key=lambda stop: dist[current][stop])
+        order.append(next)
+        current = next
+        unvisited.remove(current)
+
+
     raise NotImplementedError("Part 8: tour_heuristic")
 
 
