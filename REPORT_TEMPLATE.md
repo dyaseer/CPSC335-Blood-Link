@@ -9,7 +9,7 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 - Why we chose this project (2-3 sentences): BloodLink was a project that caught our attention with the idea around a software that benefits society from a medical standpoint. In a sense, this project was similar to Rescue Route; however, it was more closely associated with hospitals in need of blood, for patients, rather than food for shelters and any communities in need of donations.
 
 ## 2. Links
-- Live app (Streamlit Community Cloud): https://
+- Live app (Streamlit Community Cloud): https://cpsc335-blood-link.streamlit.app/
 - GitHub repository: https://github.com/dyaseer/CPSC335-Blood-Link
 
 ## 3. Self-check result
