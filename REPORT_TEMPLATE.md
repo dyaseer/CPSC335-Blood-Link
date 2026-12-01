@@ -4,13 +4,13 @@ Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and
 
 ## 1. Team and project
 - Project option: GridRestore / ShipSmart / BloodLink
-- Student A (Parts 1, 2, 3, 7):
-- Student B (Parts 4, 5, 6):
-- Why we chose this project (2-3 sentences):
+- Student A (Parts 1, 2, 3, 7, 8): Dawood Yaseer
+- Student B (Parts 4, 5, 6): Miko Siquian
+- Why we chose this project (2-3 sentences): BloodLink was a project that caught our attention with the idea around a software that benefits society from a medical standpoint. In a sense, this project was similar to Rescue Route; however, it was more closely associated with hospitals in need of blood, for patients, rather than food for shelters and any communities in need of donations.
 
 ## 2. Links
 - Live app (Streamlit Community Cloud): https://
-- GitHub repository: https://
+- GitHub repository: https://github.com/dyaseer/CPSC335-Blood-Link
 
 ## 3. Self-check result
 Paste a screenshot of `python check_project.py` (the summary lines).
@@ -18,18 +18,18 @@ Paste a screenshot of `python check_project.py` (the summary lines).
 ## 4. Big-O table
 | Part | Function | Time complexity | One sentence: why |
 |---|---|---|---|
-| 1 | build_index | | |
-| 2 | merge_sort | | |
-| 2 | lower_bound | | |
-| 3 | MinHeap.push / pop | | |
-| 4 | greedy_select | | |
-| 5 | dp_select | | |
-| 6 | bfs_reachable | | |
-| 6 | dijkstra | | |
-| 6 | mst_kruskal | | |
-| 7 | kmp_search | | |
-| 8 | tour_brute_force | | |
-| 8 | tour_heuristic | | |
+| 1 | build_index | O(n) | Scans through the list and builds a hashmap based off of the list (from a single scan)|
+| 2 | merge_sort | O(n log n) | Iterates through a subsecton of the list that halves at each layer, splitting, sorting, then merging |
+| 2 | lower_bound | O(log n) | Searches through the list whilst cutting the available pool in half at every step |
+| 3 | MinHeap.push / pop | O(log n)| Pushes a value to the end of a list and 'bubbles' it upward depending on if the parent node is a lesser value, switches the end value to the start then pops, similarly bubbling the top value down until it is in the correct position |
+| 4 | greedy_select | O(n log n) | Uses merge sort to sort by the specified value |
+| 5 | dp_select | O(n * capacity) | |
+| 6 | bfs_reachable | O(V + E) | |
+| 6 | dijkstra | O((V + E) log V)| |
+| 6 | mst_kruskal | O(E log E)| |
+| 7 | kmp_search | O(n + m) | |
+| 8 | tour_brute_force | O(n!) | |
+| 8 | tour_heuristic | O(n^2) | |
 
 ## 5. Doubling test (Speed report tab)
 Run the doubling test for TWO functions. For each, paste the table (or a screenshot) and answer:
