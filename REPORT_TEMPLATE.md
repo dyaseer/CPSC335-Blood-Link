@@ -3,7 +3,7 @@
 Export this file as a PDF named `Report_<Theme>_<LastName1>_<LastName2>.pdf` and submit it on Canvas.
 
 ## 1. Team and project
-- Project option: GridRestore / ShipSmart / BloodLink
+- Project option: BloodLink
 - Student A (Parts 1, 2, 3, 7, 8): Dawood Yaseer
 - Student B (Parts 4, 5, 6): Miko Siquian
 - Why we chose this project (2-3 sentences): BloodLink was a project that caught our attention with the idea around a software that benefits society from a medical standpoint. In a sense, this project was similar to Rescue Route; however, it was more closely associated with hospitals in need of blood, for patients, rather than food for shelters and any communities in need of donations.
