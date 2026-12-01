@@ -57,11 +57,15 @@ For the NP-Hard task, of calculating a route, as like TSP (Traveling Sales Perso
 ## 8. Limitations
 Two limitations of your app or of the simulated data.
 
+In the current app interface, there is no option to specifically input data on the website, any current data input relies strictly to work with the current system of using (x, y) coordinates for location with modifying the units.json file directly. This feature can be implemented fairly easily, but as of this current moment, it does not exist, and cannot be used directly as a software for real life hospitals.
+
+The current implementation of many algorithms is not using the optimized libraries but instead, hand-coded algorithms that run slower just due to outside factors (such as a slower language, python vs. C), the reliability of hardware/modifying data that quickly on a single .json file over a proper database, and more issues that would become far more prevalent as more users start using the program.
+
 ## 9. Contributions
 Each student writes 2-3 sentences on what they built and tested.
 
 Dawood Yaseer:
-For this project, I completed several of the algorithms such as: building the index, merge sort, binary search, a priority queue (min-heap with all operations such as peek, push, pop), KMP search, the brute force search of finding the most optimal path, as well as the heuristic search of finding the most optimal path. I created the repository for the project, deployed the app via streamlit, and also completed the report document. As a partner, I took on the role of Student A, completing parts (1, 2, 3, 4), and additionally completed part 8.
+For this project, I completed several of the algorithms such as: building the index, merge sort, binary search, a priority queue (min-heap with all operations such as peek, push, pop), KMP search, the brute force search of finding the most optimal path, as well as the heuristic search of finding the most optimal path. I created the repository for the project, deployed the app via streamlit, and also completed the report document. As a partner, I took on the role of Student A, completing parts (1, 2, 3, 7), and additionally completed part 8.
 
 Miko Siquian:
-For this project, I completed several algorithms such as: the greedy algorithm, the dynamic programming algorithm, breadth-first search, an algorithm to find the shortest path (dijkstra), and an algorithm to find the minimum spanning tree. Additionally, I completed the prerequisite assignment, for selecting and launching the application live.
+For this project, I completed several algorithms such as: the greedy algorithm, the dynamic programming algorithm, breadth-first search, an algorithm to find the shortest path (dijkstra), and an algorithm to find the minimum spanning tree. Additionally, I completed the prerequisite assignment, for selecting and launching the application live. I took on the role of Student B, completing parts (4, 5, 6)
