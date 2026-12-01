@@ -35,6 +35,7 @@ Paste a screenshot of `python check_project.py` (the summary lines).![alt text](
 Run the doubling test for TWO functions. For each, paste the table (or a screenshot) and answer:
 - What ratio do you see when n doubles?
 - Does it match your Big-O? If not, why might that be?
+
 ![alt text](kmpsearch.png)
 KMP Search - Roughly a ratio of 1.7-1.9, which makes sense due to the nature of the time complexity of O(n + m). The algorithm searches the entire string once, so if the value of n doubles, the time to process the information using the algorithm should also double.
 
@@ -44,13 +45,23 @@ Merge Sort - Roughly a ratio of around 2.1, which makes sense given the time com
 ## 6. Greedy vs dynamic programming
 Using your app, describe one setting where greedy loses to DP. Give the numbers from both, and explain in your own words why greedy's choice was worse.
 
+The Dynamic Programming algorithm beats Greedy given the following numbers: 33 cooler spaces, 26 candidates (sorted). This results in Dynamic Programming helping 150 patients, beating Greedy Algorithm by 4 additional patients, whereas Greedy Algorithm was only able to assist 146 patients. The reason that Dynamic Programming beats Greedy algorithm in this specific situation (and will always be as good as greedy, if not better), due to it essentially keeping a cache of every option that is available. Dynamic Programming does take longer to compute, but is much more thorough in its checking of values to ensure that the program determines the best possible choice in the situation, rather than relying on a "good enough" metric that Greedy usually works with (unless a problem is specifically designed to work with Greedy).
+
 ## 7. The NP-hard part
 - Up to how many stops does brute force finish in under 5 seconds on your laptop?
 - In one example, how far was the heuristic from the exact answer?
 - In 2-3 sentences: why can't we use brute force for 50 stops?
+
+For the NP-Hard task, of calculating a route, as like TSP (Traveling Sales Person), the maximum number of stops that the brute force method could handle was 9 stops. In one specific example, of 9 stops, the heuristic predicted a 96 minute route when the exact most optimal route was 94 minutes; this was a 2 minute gap in between the heuristic and the most optimal answer. Using brute force runs the algorithm in an O(n!) time complexity, for a smaller number of nodes, this number is not necessarily one that raises caution; however, if a user were to try using this exact algorithm to find the most optimal path, it would scale heavily to a point where it is strictly not possible with our level of computing. For this specific example, O(50!) would result in there being roughly 3.0414093e+64 different operations to run, which is not a viable solution.
 
 ## 8. Limitations
 Two limitations of your app or of the simulated data.
 
 ## 9. Contributions
 Each student writes 2-3 sentences on what they built and tested.
+
+Dawood Yaseer:
+For this project, I completed several of the algorithms such as: building the index, merge sort, binary search, a priority queue (min-heap with all operations such as peek, push, pop), KMP search, the brute force search of finding the most optimal path, as well as the heuristic search of finding the most optimal path. I created the repository for the project, deployed the app via streamlit, and also completed the report document. As a partner, I took on the role of Student A, completing parts (1, 2, 3, 4), and additionally completed part 8.
+
+Miko Siquian:
+For this project, I completed several algorithms such as: the greedy algorithm, the dynamic programming algorithm, breadth-first search, an algorithm to find the shortest path (dijkstra), and an algorithm to find the minimum spanning tree. Additionally, I completed the prerequisite assignment, for selecting and launching the application live.
